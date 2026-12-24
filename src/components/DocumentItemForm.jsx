@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, Input } from "tavix";
+import useChecklist from "../hooks/useChecklist";
 import Card from "./Card";
 
 const initialForm = {
@@ -9,6 +10,7 @@ const initialForm = {
 
 export default function DocumentItemForm() {
   const [formData, setFormData] = useState(initialForm);
+  const { generate } = useChecklist();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,8 +22,7 @@ export default function DocumentItemForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(formData);
-    setFormData(initialForm);
+    if (generate(formData.items, formData.documents)) setFormData(initialForm);
   };
   return (
     <Card>

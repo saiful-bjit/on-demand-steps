@@ -1,15 +1,6 @@
-import { useState } from "react";
-import Card from "./Card";
-import CheckList from "./CheckList";
-import { Icon } from "tavix";
-
-const initialSteps = [
-  {
-    id: 1,
-    name: "Set the appropriate flag",
-    checked: false,
-  },
-];
+import useChecklist from "../hooks/useChecklist";
+import StepSection from "./StepSection";
+import { Button, Icon } from "tavix";
 
 const flags = [
   {
@@ -48,21 +39,19 @@ function FlagList() {
 }
 
 export default function FlagSelector() {
-  const [steps, setSteps] = useState(initialSteps);
-
-  const toggle = (id) =>
-    setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, checked: !step.checked } : step)));
+  const { clear } = useChecklist();
 
   return (
-    <Card>
-      <h2 className="h3 border-b-dashed pb-2">Set Flag</h2>
-      <CheckList items={steps} onToggle={toggle} />
+    <StepSection section="flag" title="Set Flag">
       <p className="flex items-center gap-1">
         Press
         <span className="bg-secondary px-2 py-1 rounded-sm font-bold">Ctrl + P</span>
         to open flag modal
       </p>
       <FlagList />
-    </Card>
+      <Button className="btn-primary self-end rounded-sm" type="button" onClick={clear}>
+        Clear
+      </Button>
+    </StepSection>
   );
 }

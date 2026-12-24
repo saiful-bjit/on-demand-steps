@@ -1,0 +1,18 @@
+{
+  "investigate": [
+    { "name": "Search in Team Center" },
+    { "name": "Collect metadata from SAP, Vault, Aton, etc." }
+  ],
+  "items": [
+    { "name": "Create the item in Team Center" },
+    { "name": "Fill in Required Data" }
+  ],
+  "documents": [
+    { "name": "Create the document in Team Center" },
+    { "name": "Fill in Required Data" },
+    { "name": "Upload Related Document File (Ctrl + D)" }
+  ],
+  "links": [{ "name": "Establish link between item and document (if required)" }],
+  "groupId": [{ "name": "Change the Group ID to Lab Office" }],
+  "flag": [{ "name": "Set the appropriate flag" }]
+}
