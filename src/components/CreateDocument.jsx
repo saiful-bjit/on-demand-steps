@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Card from "./Card";
 import CheckList from "./CheckList";
+import { Icon } from "tavix";
 
 const dataEntryChildren = () => [
   { id: 1, name: "Create the document in Team Center", checked: false },
@@ -37,8 +38,10 @@ export default function CreateDocuments() {
       <ul className="text-xl flex flex-col gap-2">
         {documents.map((doc, idx) => (
           <li key={doc.id} className="flex flex-col gap-1">
-            <div className="flex items-center gap-2">
-              <span className="text-secondary">{idx + 1}.</span>
+            <div
+              className={`flex items-center gap-2 px-2 py-1 rounded-sm ${doc.checked ? "bg-brand-container text-brand-container" : "bg-secondary text-secondary"}`}
+            >
+              <span>{idx + 1}.</span>
               {doc.name}
               {doc.checked && <span className="text-sm bg-success rounded-sm px-2 text-success">{doc.status}</span>}
             </div>

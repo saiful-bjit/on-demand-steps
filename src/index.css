@@ -1,3 +1,25 @@
+:root {
+  /* Brand */
+  --color-brand-50: #fef5ee;
+  --color-brand-100: #fde8d7;
+  --color-brand-200: #faceae;
+  --color-brand-300: #f6ab7a;
+  --color-brand-400: #f08144;
+  --color-brand-500: #e15e0d;
+  --color-brand-600: #c44f0a;
+  --color-brand-700: #a23e0b;
+  --color-brand-800: #823310;
+  --color-brand-900: #692c11;
+}
+
 .rounded-sm {
   border-radius: var(--radius-sm) !important;
+}
+
+.bg-brand-container {
+  background: var(--color-brand-200);
+}
+
+.text-brand-container {
+  color: var(--color-brand-800);
 }

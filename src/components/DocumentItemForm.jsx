@@ -25,7 +25,7 @@ export default function DocumentItemForm() {
   };
   return (
     <Card>
-      <h1 className="h1 text-center border-b-dashed pb-2">On-Demand Migration to Team Center</h1>
+      <h1 className="h1 text-center border-b-dashed pb-2 text-brand-container">On-Demand Migration to Team Center</h1>
       <form className="flex gap-3" onSubmit={handleSubmit}>
         <Input
           label="Material Names"

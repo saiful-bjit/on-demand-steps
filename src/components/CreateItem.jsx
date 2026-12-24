@@ -32,8 +32,10 @@ export default function CreateItems() {
       <ul className="text-xl flex flex-col gap-2">
         {items.map((item, idx) => (
           <li key={item.id} className="flex flex-col gap-1">
-            <div className="flex items-center gap-2">
-              <span className="text-secondary">{idx + 1}.</span>
+            <div
+              className={`flex items-center gap-2 px-2 py-1 rounded-sm ${item.checked ? "bg-brand-container text-brand-container" : "bg-secondary text-secondary"}`}
+            >
+              <span>{idx + 1}.</span>
               {item.name}
               {item.checked && <span className="text-sm bg-success rounded-sm px-2 text-success">{item.status}</span>}
             </div>
