@@ -9,11 +9,11 @@ export default function CreateDocuments() {
   return (
     <Card title="Create Document in Team Center">
       {documents.length === 0 && <p className="text-placeholder">Generate a checklist to see entries here.</p>}
-      <ul className="text-xl flex flex-col gap-2">
+      <ul className="flex flex-col gap-2">
         {documents.map((doc, idx) => (
           <li key={doc.id} className="flex flex-col gap-1">
             <div
-              className={`flex items-center gap-2 px-2 py-1 rounded-sm ${doc.checked ? "bg-brand-container text-brand-container" : "bg-secondary text-secondary"}`}>
+              className={`text-xl flex items-center gap-2 px-2 py-1 rounded-sm ${doc.checked ? "bg-brand-container text-brand-container" : "bg-secondary text-secondary"}`}>
               <span>{idx + 1}.</span>
               {doc.name}
               {doc.checked && <span className="text-sm bg-success rounded-sm px-2 text-success">{doc.status}</span>}
